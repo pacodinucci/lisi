@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './admin-fixture';
 
 test('selected image thumbnail follows alt edits and library selection', async ({ page }) => {
   await page.goto('/admin');

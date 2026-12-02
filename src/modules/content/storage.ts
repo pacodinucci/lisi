@@ -1,4 +1,4 @@
-import { cloneContent, defaultContent, validateContent, type ContentDocument } from "./model";
+import { cloneContent, defaultContent, validateContent, upgradeContent, type ContentDocument } from "./model";
 export type LocalAsset = { id: string; name: string; blob: Blob; width: number; height: number; createdAt: number };
 const DB_NAME = "lisi-content-v1";
 const assetUrls = new Map<string, string>();
@@ -60,7 +60,7 @@ async function write(store:string, entries: [unknown,string?][], assetIds:string
  });
 }
 async function hydrate(doc:ContentDocument) {
- const result=validateContent(doc);
+ const result=upgradeContent(doc);
  for (const image of Object.values(result.images)) if(image.assetId) {
    if(!assetUrls.has(image.assetId)) {
      const asset=await read<LocalAsset|undefined>("assets",image.assetId);

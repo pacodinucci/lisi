@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './admin-fixture';
 
 // Each test gets a new context: real IndexedDB writes never touch a user's draft.
 test('draft, preview and explicit local apply stay separate across reloads', async ({ page, context }) => {
@@ -42,7 +42,7 @@ test('preview device widths and local admin theme do not alter the public theme'
   const publicPrimary = await publicPage.locator(':root').evaluate(el => getComputedStyle(el).getPropertyValue('--primary'));
   await page.getByRole('button', { name: 'Configuración', exact: true }).click();
   await page.locator('#theme-primary').fill('#225588');
-  await expect(page.locator('.admin-app').first()).toHaveCSS('--primary', '#225588');
+  await expect(page.locator('.admin-main')).toHaveCSS('--primary', '#225588');
   await page.reload();
   await page.getByRole('button', { name: 'Configuración', exact: true }).click();
   await expect(page.locator('#theme-primary')).toHaveValue('#225588');
@@ -67,7 +67,7 @@ for (const mobile of [false, true]) {
     await expect(page.locator('.admin-header')).toContainText('Contenido / Landing');
     const openNavigation = async () => {
       if (mobile) await page.getByRole('button', { name: 'Abrir navegación', exact: true }).click();
-      return mobile ? page.getByRole('dialog', { name: 'Navegación', exact: true }) : page.locator('.admin-desktop-nav');
+      return mobile ? page.getByRole('dialog', { name: 'Sidebar', exact: true }) : page.locator('[data-slot="sidebar"][data-variant="inset"]');
     };
     let navigation = await openNavigation();
     const topItems = navigation.locator('[data-slot="sidebar-menu"] > li');
@@ -103,17 +103,17 @@ for (const mobile of [false, true]) {
   });
 }
 
-test('desktop sidebar remains mounted and animates closing and reopening', async ({ page }) => {
+test('native inset sidebar remains mounted and animates closing and reopening', async ({ page }) => {
   await page.goto('/admin');
-  const sidebar = page.locator('.admin-desktop-nav');
+  const sidebar = page.locator('[data-slot="sidebar"][data-variant="inset"]');
   const toggle = page.getByRole('button', { name: 'Alternar navegación', exact: true });
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  expect(await sidebar.evaluate(el => getComputedStyle(el).transitionProperty)).toContain('width');
+  expect(await sidebar.locator('[data-slot="sidebar-gap"]').evaluate(el => getComputedStyle(el).transitionProperty)).toContain('width');
   const expandedWidth = await sidebar.evaluate(el => el.getBoundingClientRect().width);
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(sidebar).not.toHaveAttribute('inert', '');
-  await expect(sidebar).toHaveCSS('width', '56px');
+  await expect(sidebar).toHaveCSS('width', '64px');
   await expect(sidebar.getByRole('button', { name: 'Contenido', exact: true })).toBeVisible();
   await expect(sidebar.getByRole('button', { name: 'Configuración', exact: true })).toBeVisible();
   await sidebar.getByRole('button', { name: 'Configuración', exact: true }).click();
@@ -140,10 +140,10 @@ test('admin omits the local-access notice', async ({ page }) => {
 
 test('sidebar icons keep their vertical positions when collapsed', async ({ page }) => {
   await page.goto('/admin');
-  const sidebar = page.locator('.admin-desktop-nav');
+  const sidebar = page.locator('[data-slot="sidebar"][data-variant="inset"]');
   const toggle = page.getByRole('button', { name: 'Alternar navegación', exact: true });
   const icons = () => Promise.all(['Contenido', 'Configuración', 'Ver sitio web'].map(name =>
-    sidebar.getByRole('button', { name, exact: true }).locator('svg').first().evaluate(el => el.getBoundingClientRect().y)));
+    sidebar.getByRole(name === 'Ver sitio web' ? 'link' : 'button', { name, exact: true }).locator('svg').first().evaluate(el => el.getBoundingClientRect().y)));
   for (const submenuOpen of [false, true]) {
     if (submenuOpen) {
       await sidebar.getByRole('button', { name: 'Contenido', exact: true }).click();
@@ -152,11 +152,11 @@ test('sidebar icons keep their vertical positions when collapsed', async ({ page
     }
     const expanded = await icons();
     await toggle.click();
-    await expect(sidebar).toHaveCSS('width', '56px');
+    await expect(sidebar).toHaveCSS('width', '64px');
     const collapsed = await icons();
     collapsed.forEach((y, index) => expect(Math.abs(y - expanded[index])).toBeLessThanOrEqual(1));
     await expect(sidebar.getByRole('button', { name: 'Landing', exact: true })).toHaveCount(0);
     await toggle.click();
-    await expect(sidebar).toHaveCSS('width', '256px');
+    await expect(sidebar).toHaveCSS('width', '288px');
   }
 });

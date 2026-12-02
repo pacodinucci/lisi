@@ -1,12 +1,18 @@
 import { seed, slots } from "./seed";
+import { pageTexts, pageSlots } from "./pages";
 
 export type TextStyle = { fontFamily?: string; color?: string; fontSize?: number; fontWeight?: number; textAlign?: "left" | "center" | "right" | "justify"; lineHeight?: number; letterSpacing?: number };
 export type ImageValue = { src: string; assetId?: string; alt: string; cropX: number; cropY: number; zoom: number; frameShape: "ORIGINAL" | "RECTANGLE_HORIZONTAL" | "RECTANGLE_VERTICAL" | "SQUARE" | "OVAL" | "CIRCLE" | "IRREGULAR"; frameRounded: boolean; fitMode: "COVER" | "CONTAIN"; frameScale: number; rotation: number };
 export type InsertedText = { id: string; afterId: string; content: string; style: TextStyle };
 export type ContentDocument = { version: 1; texts: Record<string, string>; styles: Record<string, TextStyle>; images: Record<string, ImageValue>; inserted: InsertedText[]; deleted: string[] };
-export type ContentSlot = { id: string; label: string; section: string; area: "landing" | "navbar" | "footer"; kind: "text" | "image" | "link"; multiline?: boolean; defaultSize?: number };
-export const defaultContent = seed;
-export const contentSlots = slots;
+export type ContentSlot = { id: string; label: string; section: string; area: string; kind: "text" | "image" | "link"; multiline?: boolean; defaultSize?: number };
+export const defaultContent: ContentDocument = { ...seed, texts: { ...seed.texts, ...pageTexts } };
+export const contentSlots = [...slots, ...pageSlots];
+/** Add only newly introduced defaults; never repair or overwrite existing values. */
+export function upgradeContent(input: ContentDocument): ContentDocument {
+  if (!record(input) || !record(input.texts)) return validateContent(input);
+  return validateContent({ ...input, texts: { ...pageTexts, ...input.texts } });
+}
 export const cloneContent = (doc: ContentDocument): ContentDocument => structuredClone(doc);
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const fail = (): never => { throw new Error("El contenido local no es válido. No se reemplazaron los datos guardados."); };

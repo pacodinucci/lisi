@@ -3,6 +3,8 @@ import { useContent, ContentText, ContentImage } from "./render-context";
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Phone, Link2, Camera } from "lucide-react";
 import { MotionEffects } from "@/components/motion-effects";
 import { SiteHeader } from "@/components/site-header";
+import { OfferList } from "@/modules/commercial/offer-list";
+import { ContactActions, FloatingWhatsApp } from "@/modules/commercial/contact-actions";
 
 const services = [
   ["01", "Selección", "Encontrar personas que conecten con la cultura, los objetivos y el futuro de tu organización."],
@@ -40,21 +42,24 @@ const clientLogos = [
   ["bataan-seguridad", "Bataan Seguridad"],
 ] as const;
 
-export function SitePage() {
+export function SitePage({ commercial = false }: { commercial?: boolean }) {
  const content = useContent();
   return <>
     <MotionEffects />
-    <SiteHeader />
+    <SiteHeader commercial={commercial} />
     <main>
-      <section id="inicio" className="hero" aria-labelledby="hero-title">
+      <section id="inicio" className={commercial ? "hero hero-commercial" : "hero"} aria-labelledby="hero-title">
         <ContentImage id="hero.image" className="hero-visual"></ContentImage>
         <div className="hero-copy texture"><div className="hero-copy-inner">
           <h1 id="hero-title" className="sr-only"><ContentText id="landing.text.001" /></h1>
           <div className="hero-logo"><ContentImage id="hero.logo" image width={1448} height={1086} /></div>
+          {commercial && <p className="commercial-positioning"><ContentText id="page.landing.positioning" /></p>}
           <p className="hero-lede"><ContentText id="hero.description" /></p>
-          <div className="hero-actions"><a className="button button-blue reveal-cta" href={content.texts["landing.link.63"]}><ContentText id="landing.text.003" /><span className="cta-arrow" aria-hidden="true"><ArrowRight size={18} /></span></a><a className="text-link light-link" href={content.texts["landing.link.64"]}><ContentText id="landing.text.004" /><ArrowDown size={17} /></a></div>
+          {commercial ? <div className="hero-contact-actions"><ContactActions bookingUrl="" /></div> : <div className="hero-actions"><a className="button button-blue reveal-cta" href={content.texts["landing.link.63"]}><ContentText id="landing.text.003" /><span className="cta-arrow" aria-hidden="true"><ArrowRight size={18} /></span></a><a className="text-link light-link" href={content.texts["landing.link.64"]}><ContentText id="landing.text.004" /><ArrowDown size={17} /></a></div>}
         </div><span className="hero-side-note"><ContentText id="landing.text.005" /></span></div>
       </section>
+
+      {commercial && <OfferList />}
 
       <section id="sobre-lisi" className="about section-pad" aria-labelledby="about-title"><div className="section-shell about-grid">
         <div className="about-copy" data-reveal><p className="eyebrow"><ContentText id="landing.text.006" /></p><h2 id="about-title" className="display-title"><ContentText id="landing.text.007" /><br />{" "}<em><ContentText id="landing.text.008" /></em>{" "}<ContentText id="landing.text.009" /></h2>
@@ -64,10 +69,10 @@ export function SitePage() {
         <ContentImage id="about.image" className="about-photo photo-frame"><span className="photo-caption"><ContentText id="landing.text.013" /></span></ContentImage>
       </div></section>
 
-      <section id="servicios" className="services section-pad texture" aria-labelledby="services-title"><div className="section-shell">
+      {!commercial && <section id="servicios" className="services section-pad texture" aria-labelledby="services-title"><div className="section-shell">
         <div className="section-heading" data-reveal><div><p className="eyebrow"><ContentText id="landing.text.014" /></p><h2 id="services-title" className="display-title"><ContentText id="landing.text.015" />{" "}<em><ContentText id="landing.text.016" /></em>{" "}<ContentText id="landing.text.017" /></h2></div><p><ContentText id="landing.text.018" /></p></div>
         <div className="service-list">{services.map(([number]) => <article className="service-row" key={number} data-reveal><span className="service-number"><ContentText id={`services.${number}.number`} /></span><h3><ContentText id={`services.${number}.title`} /></h3><p><ContentText id={`services.${number}.copy`} /></p><ArrowUpRight className="service-arrow" size={22} aria-hidden="true" /></article>)}</div>
-      </div></section>
+      </div></section>}
 
       <section className="image-story" aria-label="Lisi facilitando una actividad en una organización"><ContentImage id="story.image" className="image-story-photo"></ContentImage><div className="image-story-copy"><p className="eyebrow"><ContentText id="landing.text.019" /></p><p><ContentText id="landing.text.020" />{" "}<em><ContentText id="landing.text.021" /></em></p></div></section>
 
@@ -89,6 +94,7 @@ export function SitePage() {
 
       <section id="contacto" className="contact section-pad" aria-labelledby="contact-title"><div className="contact-circle contact-circle-one" aria-hidden="true" /><div className="contact-circle contact-circle-two" aria-hidden="true" /><div className="section-shell contact-content" data-reveal><p className="eyebrow"><ContentText id="landing.text.052" /></p><h2 id="contact-title"><ContentText id="landing.text.053" /><span><ContentText id="landing.text.054" /></span></h2><p><ContentText id="landing.text.055" /></p><div className="contact-links"><a href={content.texts["landing.link.68"]}><Phone size={21} /><span><ContentText id="landing.text.056" /></span><ArrowUpRight size={16} /></a><a href={content.texts["contact.email.href"]}><Mail size={21} /><span><ContentText id="landing.text.057" /></span><ArrowUpRight size={16} /></a><a href={content.texts["landing.link.69"]} target="_blank" rel="noopener noreferrer"><Link2 size={21} /><span><ContentText id="landing.text.058" /></span><ArrowUpRight size={16} /></a><a href={content.texts["landing.link.70"]} target="_blank" rel="noopener noreferrer"><Camera size={21} /><span><ContentText id="landing.text.059" /></span><ArrowUpRight size={16} /></a></div></div></section>
     </main>
+    {commercial && <FloatingWhatsApp />}
     <footer className="footer"><span><ContentText id="landing.text.060" /></span><span><ContentText id="landing.text.061" /></span><a href={content.texts["landing.link.71"]}><ContentText id="landing.text.062" /><ArrowRight size={15} /></a></footer>
   </>;
 }

@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { defaultContent } from "./model";
 import { loadApplied } from "./storage";
 import { ContentProvider } from "./render-context";
 import { SitePage } from "./site-page";
-export function PublicSite() {
+export function PublicContent({ children }: { children: ReactNode }) {
  const [content,setContent]=useState(defaultContent);
  useEffect(()=>{
   let active=true;
@@ -16,5 +16,8 @@ export function PublicSite() {
   window.addEventListener("focus",refresh);
   return ()=>{active=false;channel?.close();window.removeEventListener("lisi-content-applied",refresh);window.removeEventListener("focus",refresh);};
  },[]);
- return <ContentProvider content={content} editing={false}><SitePage/></ContentProvider>;
+ return <ContentProvider content={content} editing={false}>{children}</ContentProvider>;
+}
+export function PublicSite({ commercial = false }: { commercial?: boolean }) {
+ return <PublicContent><SitePage commercial={commercial}/></PublicContent>;
 }

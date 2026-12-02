@@ -15,6 +15,20 @@ test('draft and applied content persist separately and rejected data changes nei
  await assert.rejects(applyContent(invalid));
  assert.deepEqual(await loadDraft(),doc);assert.deepEqual(await loadApplied(),doc);
 });
+test('new public page edits persist and unsafe new links preserve both saved states', async () => {
+ const doc=cloneContent(defaultContent);
+ doc.texts['page.coaching.title']='Locally edited coaching';
+ doc.texts['page.navbar.coaching.label']='My coaching';
+ await saveDraft(doc);
+ assert.deepEqual(await loadDraft(),doc);
+ await applyContent(doc);
+ assert.deepEqual(await loadApplied(),doc);
+ const invalid=cloneContent(doc);
+ invalid.texts['page.navbar.coaching.href']='javascript:bad()';
+ await assert.rejects(async()=>applyContent(invalid));
+ assert.deepEqual(await loadDraft(),doc);
+ assert.deepEqual(await loadApplied(),doc);
+});
 test('missing image references reject writes without changing either document', async () => {
  const beforeDraft=await loadDraft(), beforeApplied=await loadApplied();
  const doc=cloneContent(beforeDraft);doc.images['hero.image'].assetId='missing-image';doc.images['hero.image'].src='';

@@ -1,11 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './admin-fixture';
 
-test('editor shell follows reference toolbar and selected-element panel structure', async ({ page }) => {
+test('dashboard-01 inset shell retains the preview toolbar and selected-element editor', async ({ page }) => {
   await page.setViewportSize({ width: 1912, height: 950 });
   await page.goto('/admin');
   await expect(page.getByRole('status')).toContainText('Borrador local cargado.');
   const panel = page.getByRole('complementary', { name: 'Panel de edición' });
   await expect(panel.getByText('TEXTO SELECCIONADO', { exact: true })).toBeVisible();
+  await expect(page.locator('.admin-main')).toHaveAttribute('data-slot', 'sidebar-inset');
+  await expect(page.locator('[data-slot="sidebar"][data-variant="inset"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Alternar navegación', exact: true })).toHaveAttribute('data-slot', 'sidebar-trigger');
   await expect(page.locator('.admin-main')).toHaveCSS('margin-top', '8px');
   await expect(panel.locator('.admin-selection-heading')).toHaveCSS('padding', '12px 16px');
   await expect(page.locator('.admin-preview-scroll')).toHaveCSS('padding', '32px');
