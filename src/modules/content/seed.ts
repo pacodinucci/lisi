@@ -134,7 +134,7 @@ export const seed: ContentDocument = {
       "rotation": 0
     },
     "story.image": {
-      "src": "/references/page-07.png",
+      "src": "/arte-organizaciones.png",
       "alt": "Lisi González durante una actividad en IT Patagonia",
       "cropX": 50,
       "cropY": 50,

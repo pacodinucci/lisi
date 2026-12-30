@@ -275,7 +275,7 @@ h1 em, .display-title em, .image-story-copy em { font-family: Georgia, 'Times Ne
 .service-arrow { color: var(--blue); }
 
 .image-story { display: grid; grid-template-columns: 50% 50%; min-height: 580px; }
-.image-story-photo { background: url('/references/page-07.png') center bottom / auto 135% no-repeat; }
+.image-story-photo { background: url('/arte-organizaciones.png') center / cover no-repeat; }
 .image-story-copy { display: flex; flex-direction: column; justify-content: center; padding: 10%; background: var(--paper); }
 .image-story-copy p:last-child { max-width: 700px; font-size: clamp(38px, 4vw, 68px); font-weight: 700; line-height: 1.12; letter-spacing: -.065em; }
 .image-story-copy em { color: var(--blue); }
@@ -397,7 +397,7 @@ h1 em, .display-title em, .image-story-copy em { font-family: Georgia, 'Times Ne
   .service-row p { grid-column: 2 / 3; grid-row: 2; }
   .service-arrow { grid-column: 3; grid-row: 1; }
   .image-story { grid-template-columns: 1fr; }
-  .image-story-photo { min-height: 450px; background-size: auto 115%; }
+  .image-story-photo { min-height: 450px; }
   .image-story-copy { min-height: 380px; padding: 55px 22px; }
   .experience-collage { height: 590px; }
   .outplacement-card { padding: 28px; }
