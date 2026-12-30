@@ -90,6 +90,18 @@ export function SitePage({ commercial = false }: { commercial?: boolean }) {
 
       <section className="trust section-pad" aria-labelledby="trust-title"><div className="section-shell" data-reveal><p className="eyebrow"><ContentText id="landing.text.044" /></p><h2 id="trust-title" className="display-title"><ContentText id="landing.text.045" />{" "}<em><ContentText id="landing.text.046" /></em></h2><div className="trust-marquee"><div className="trust-marquee-track">{[0, 1].map((copy) => <ul className="trust-marquee-group" key={copy} aria-hidden={copy === 1}>{clientLogos.map(([slug]) => <li className="trust-logo" key={slug}><ContentImage id={`client.${slug}`} image width={220} height={80} decorative={copy === 1} /></li>)}</ul>)}</div></div></div></section>
 
+      {commercial && <section id="como-empezar" className="how-to-start section-pad" aria-labelledby="how-to-start-title"><div className="section-shell">
+        <h2 id="how-to-start-title" className="display-title"><ContentText id="page.landing.how-to-start.title" /></h2>
+        <ol className="how-to-start-steps" role="list">
+          {[1, 2, 3].map(step => <li key={step}>
+            <span className="how-to-start-number" aria-hidden="true">0{step}</span>
+            <h3><ContentText id={`page.landing.how-to-start.step.${step}.title`} /></h3>
+            <p><ContentText id={`page.landing.how-to-start.step.${step}.description`} /></p>
+          </li>)}
+        </ol>
+        <ContactActions bookingUrl="" />
+      </div></section>}
+
       <section className="alliance texture" aria-labelledby="alliance-title"><ContentImage id="alliance.image" className="alliance-photo"></ContentImage><div className="alliance-copy" data-reveal><p className="eyebrow"><ContentText id="landing.text.047" /></p><h2 id="alliance-title" className="display-title"><ContentText id="landing.text.048" />{" "}<em><ContentText id="landing.text.049" /></em></h2><p><ContentText id="landing.text.050" /></p><a className="inline-link light-link reveal-cta" href={content.texts["landing.link.67"]}><ContentText id="landing.text.051" /><span className="cta-arrow" aria-hidden="true"><ArrowRight size={18} /></span></a></div></section>
 
       <section id="contacto" className="contact section-pad" aria-labelledby="contact-title"><div className="contact-circle contact-circle-one" aria-hidden="true" /><div className="contact-circle contact-circle-two" aria-hidden="true" /><div className="section-shell contact-content" data-reveal><p className="eyebrow"><ContentText id="landing.text.052" /></p><h2 id="contact-title"><ContentText id="landing.text.053" /><span><ContentText id="landing.text.054" /></span></h2><p><ContentText id="landing.text.055" /></p><div className="contact-links"><a href={content.texts["landing.link.68"]}><Phone size={21} /><span><ContentText id="landing.text.056" /></span><ArrowUpRight size={16} /></a><a href={content.texts["contact.email.href"]}><Mail size={21} /><span><ContentText id="landing.text.057" /></span><ArrowUpRight size={16} /></a><a href={content.texts["landing.link.69"]} target="_blank" rel="noopener noreferrer"><Link2 size={21} /><span><ContentText id="landing.text.058" /></span><ArrowUpRight size={16} /></a><a href={content.texts["landing.link.70"]} target="_blank" rel="noopener noreferrer"><Camera size={21} /><span><ContentText id="landing.text.059" /></span><ArrowUpRight size={16} /></a></div></div></section>

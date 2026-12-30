@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 const messages = {
   inicio: 'Hola Lisi, quisiera conocer más sobre tus servicios.',
-  coaching: 'Hola Lisi, me interesa el coaching. Quisiera conversar sobre un diagnóstico inicial.',
+  coaching: 'Hola Lisi, me interesa el coaching. Quisiera agendar una reunión inicial sin costo.',
   talleres: 'Hola Lisi, me interesa un taller para mi equipo.',
   eventos: 'Hola Lisi, me interesa una jornada de integración para mi equipo.',
   'transicion-de-carrera': 'Hola Lisi, me interesa el proceso de transición de carrera.',
@@ -59,7 +59,7 @@ test('contact actions render contextual WhatsApp and only configured booking wit
   const absent = renderToStaticMarkup(createElement(ContactActions, { context: 'coaching', bookingUrl: '' }));
   assert.match(absent, /Escribir por WhatsApp/);
   assert.match(absent, /https:\/\/wa.me\/5491130745282\?text=/);
-  assert.doesNotMatch(absent, /Agendar reunión|enviado|reservado/i);
+  assert.doesNotMatch(absent, /href="https:\/\/calendar|enviado|reservado/i);
   const url = 'https://calendar.app.google/example';
   const configured = renderToStaticMarkup(createElement(ContactActions, { context: 'talleres', bookingUrl: url }));
   assert.match(configured, /Agendar reunión/);

@@ -10,7 +10,7 @@ export const briefFields: readonly BriefField[] = [
   { name: "country", label: "País", type: "text", required: true, maxLength: 120 },
   { name: "need", label: "¿Qué necesitas?", type: "select", required: true, maxLength: 60, options: needOptions },
   { name: "email", label: "Mail", type: "email", required: false, maxLength: 254 },
-  { name: "whatsapp", label: "WhatsApp", type: "tel", required: false, maxLength: 32 },
+  { name: "whatsapp", label: "WhatsApp", type: "tel", required: true, maxLength: 32 },
 ];
 
 type Validation = { ok: true; data: DiagnosisData } | { ok: false; errors: Record<string, string> };

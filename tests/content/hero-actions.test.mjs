@@ -9,16 +9,16 @@ const { SitePage } = require('../../src/modules/content/site-page.tsx');
 test('commercial hero contains contact actions and no separate contact strip', () => {
   const html = renderToStaticMarkup(createElement(SitePage, { commercial: true }));
   const hero = html.slice(html.indexOf('id="inicio"'), html.indexOf('id="servicios"'));
-  assert.match(hero, /Solicitar diagnóstico inicial/);
+  assert.match(hero, /Agendar reunión inicial sin costo/);
   assert.match(hero, /Escribir por WhatsApp/);
   assert.doesNotMatch(hero, /Conocé mi trabajo|>Sobre mí</);
   assert.doesNotMatch(html, /home-contact-actions/);
-  assert.match(hero, /commercial-contact-actions[\s\S]*Solicitar diagnóstico inicial[\s\S]*hero-side-note/);
+  assert.match(hero, /commercial-contact-actions[\s\S]*Agendar reunión inicial sin costo[\s\S]*hero-side-note/);
 });
 
 test('noncommercial hero keeps its original actions', () => {
   const html = renderToStaticMarkup(createElement(SitePage));
   assert.match(html, /Conocé mi trabajo/);
   assert.match(html, /Sobre mí/);
-  assert.doesNotMatch(html, /Solicitar diagnóstico inicial/);
+  assert.doesNotMatch(html, /Agendar reunión inicial sin costo/);
 });

@@ -252,13 +252,27 @@ test('invalid or unconsented data answers 422 with field errors and no side effe
   response = await handler(post(payload({ fields: { ...fields(), email: '', whatsapp: '' } })));
   assert.equal(response.status, 422);
   body = (await readJson(response)).body;
-  assert.ok(body.errors.email);
+  assert.equal(body.errors.email, undefined);
   assert.ok(body.errors.whatsapp);
 
   response = await handler(post({ ...payload(), fields: undefined }));
   assert.equal(response.status, 422);
   assert.equal((await readJson(response)).body.ok, false);
   await assertNoSideEffects(store, provider);
+});
+
+test('P2 rejects email-only and noninternational WhatsApp without writes, counters or notifications', async () => {
+  const { handler, store, provider } = wiring();
+  for (const whatsapp of ['', '612345678', '+012345678']) {
+    const response = await handler(post(payload({ fields: fields({ whatsapp }) })));
+    assert.equal(response.status, 422);
+    assert.deepEqual((await readJson(response)).body, {
+      ok: false,
+      message: 'Revisa los datos de la reunión inicial.',
+      errors: { whatsapp: whatsapp ? 'Ingresa un WhatsApp válido, con código de país.' : 'Este campo es obligatorio.' },
+    });
+    await assertNoSideEffects(store, provider);
+  }
 });
 
 test('a valid request is stored before the notification and answers 200 sent', async () => {
@@ -281,7 +295,7 @@ test('a valid request is stored before the notification and answers 200 sent', a
   assert.equal(call.email.to, DIAGNOSIS_RECIPIENT);
   assert.equal(call.email.from, CONFIG.fromEmail);
   assert.equal(call.email.replyTo, 'visitor@example.com');
-  assert.equal(call.email.subject, 'Diagnóstico inicial — Coaching individual');
+  assert.equal(call.email.subject, 'Solicitud de reunión inicial — Coaching individual');
   for (const field of diagnosisFields) assert.ok(call.email.text.includes(field.label), field.name);
   assert.ok(call.email.text.includes(UUID));
   assert.ok(call.email.text.includes('Ana Pérez'));
@@ -457,7 +471,7 @@ function fakeResend({ status = 200, throws = false, body = '{"id":"mail_test"}' 
   return { requests, fetchImpl };
 }
 
-const email = { from: 'diagnostico@lisi.test', to: DIAGNOSIS_RECIPIENT, subject: 'Diagnóstico inicial — Taller', text: 'Cuerpo', replyTo: 'visitor@example.com' };
+const email = { from: 'diagnostico@lisi.test', to: DIAGNOSIS_RECIPIENT, subject: 'Solicitud de reunión inicial — Taller', text: 'Cuerpo', replyTo: 'visitor@example.com' };
 
 test('the Resend provider uses the documented API, headers and payload', async () => {
   const { requests, fetchImpl } = fakeResend();
@@ -473,7 +487,7 @@ test('the Resend provider uses the documented API, headers and payload', async (
   assert.deepEqual(JSON.parse(requests[0].init.body), {
     from: 'diagnostico@lisi.test',
     to: [DIAGNOSIS_RECIPIENT],
-    subject: 'Diagnóstico inicial — Taller',
+    subject: 'Solicitud de reunión inicial — Taller',
     text: 'Cuerpo',
     reply_to: 'visitor@example.com',
   });

@@ -30,7 +30,7 @@ export type GuidedAssistantPanelProps = {
   onStartBrief?: () => void;
 };
 
-const diagnosisHref = "/diagnostico-inicial";
+const diagnosisHref = "/reunion-inicial";
 const questionFieldId = "guided-assistant-question";
 
 const faqGroups = assistantFaqs.reduce<string[]>((groups, faq) => (faq.group && !groups.includes(faq.group) ? [...groups, faq.group] : groups), []);
@@ -52,7 +52,7 @@ export function AssistantHandoffFooter({ context = "inicio", bookingUrl }: Pick<
         <CalendarDays data-icon="inline-start" aria-hidden="true" />Agendar reunión
       </Button>
       : <p className="text-sm text-muted-foreground">La agenda de reuniones todavía no está disponible en el sitio. Puedes coordinar un horario por WhatsApp.</p>}
-    <Link className="inline-link" href={diagnosisHref}>Completar el diagnóstico inicial completo</Link>
+    <Link className="inline-link" href={diagnosisHref}>Agendar reunión inicial sin costo</Link>
   </div>;
 }
 
@@ -97,7 +97,7 @@ export function GuidedAssistantPanel({ context = "inicio", bookingUrl, faqId = "
       </div>
 
       <Button type="button" size="lg" onClick={onStartBrief}>Tomar una consulta breve</Button>
-      <p className="text-sm text-muted-foreground">Nombre, país, qué necesitas y un medio de contacto. Nada se envía hasta que lo confirmes.</p>
+      <p className="text-sm text-muted-foreground">Nombre, país, qué necesitas y WhatsApp con código de país. El mail es opcional. Nada se envía hasta que lo confirmes.</p>
     </div>
     <AssistantHandoffFooter context={context} bookingUrl={bookingUrl} />
   </>;

@@ -88,6 +88,87 @@ section[id] { scroll-margin-top: 76px; }
 .commercial-sections h2 { font-size: clamp(25px, 3vw, 36px); margin: 0 0 18px; }
 .commercial-sections p, .commercial-sections li { max-width: 780px; font-family: var(--font-inter), Arial, sans-serif; font-size: 17px; line-height: 1.8; }
 .commercial-sections li + li { margin-top: 10px; }
+.commercial-faq-item { max-width: 780px; padding: 24px 0; border-top: 1px solid var(--border); }
+.commercial-faq-item h3 { font-size: clamp(20px, 2vw, 25px); line-height: 1.4; margin-bottom: 12px; }
+.commercial-faq-item p { margin-bottom: 0; }
+
+/* Coaching and workshops share editorial surfaces; section layouts remain page-specific. */
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) { background: var(--paper); }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-hero { padding-block: clamp(64px, 8vw, 120px); }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-hero h1 { max-width: 1000px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-positioning { color: var(--gold); margin-block: 24px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; padding: 72px 0 96px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections > * { grid-column: 1 / -1; min-width: 0; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections h2 { font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections p { margin-bottom: 0; }
+.commercial-page[data-page="coaching"] [data-section="0"] { grid-column: 1 / 8; padding: clamp(28px, 4vw, 52px); background: var(--background); border-top: 4px solid var(--gold); }
+.commercial-page[data-page="coaching"] [data-section="0"] p { font-size: clamp(18px, 1.6vw, 21px); }
+.commercial-page[data-page="coaching"] [data-section="1"] { grid-column: 8 / -1; padding: clamp(28px, 4vw, 52px); background: var(--secondary); }
+.commercial-page[data-page="coaching"] [data-section="1"] ul { list-style: none; margin: 24px 0 0; padding: 0; }
+.commercial-page[data-page="coaching"] [data-section="1"] li { padding-block: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.commercial-page[data-page="coaching"] [data-section="1"] li + li { margin-top: 0; }
+.commercial-page[data-page="coaching"] [data-section="2"] { padding: clamp(28px, 5vw, 64px); background: var(--navy); color: white; margin-block: 16px; }
+.commercial-page[data-page="coaching"] [data-section="2"] h2 { max-width: 600px; margin-bottom: 36px; }
+.commercial-page[data-page="coaching"] [data-section="2"] ol { display: grid; gap: 0; margin: 0; padding: 0 0 0 32px; list-style: decimal-leading-zero; }
+.commercial-page[data-page="coaching"] [data-section="2"] li { max-width: none; padding: 24px 0 24px 16px; border-top: 1px solid color-mix(in srgb, white 22%, transparent); }
+.commercial-page[data-page="coaching"] [data-section="2"] li + li { margin-top: 0; }
+.commercial-page[data-page="coaching"] [data-section="2"] li::marker { color: var(--gold); font-weight: 700; font-size: 18px; }
+.commercial-page[data-page="coaching"] [data-section="3"] { grid-column: 1 / 8; padding: clamp(28px, 4vw, 52px); background: var(--background); }
+.commercial-page[data-page="coaching"] [data-section="3"] ul { display: grid; gap: 20px; list-style: none; margin: 28px 0 0; padding: 0; }
+.commercial-page[data-page="coaching"] [data-section="3"] li { padding-left: 20px; border-left: 3px solid var(--gold); }
+.commercial-page[data-page="coaching"] [data-section="3"] li + li { margin-top: 0; }
+.commercial-page[data-page="coaching"] [data-section="4"] { grid-column: 8 / -1; align-self: start; padding: clamp(28px, 4vw, 52px); border-top: 2px solid var(--blue); }
+.commercial-page[data-page="coaching"] [data-section="5"] { padding-block: 32px; }
+.commercial-page[data-page="coaching"] [data-section="5"] ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.commercial-page[data-page="coaching"] [data-section="5"] li { margin: 0; padding: 20px 24px; background: var(--secondary); border-left: 3px solid var(--blue); line-height: 1.5; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq { padding: 32px 0; border: 0; border-radius: 0; background: transparent; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq > h2 { margin: 0 0 32px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq-item { min-width: 0; max-width: none; padding: 0; background: transparent; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 0; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq-item:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.commercial-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 24px 0; cursor: pointer; list-style: none; }
+.commercial-faq-item summary::-webkit-details-marker { display: none; }
+.commercial-faq-item summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.commercial-faq-icon { flex: 0 0 24px; text-align: center; font-family: var(--font-inter), Arial, sans-serif; font-size: 24px; line-height: 1; }
+.commercial-faq-icon::before { content: "+"; }
+.commercial-faq-item[open] .commercial-faq-icon::before { content: "−"; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq-item h3 { font-size: clamp(20px, 1.8vw, 25px); font-weight: 600; line-height: 1.4; margin: 0; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq-item p { max-width: 900px; padding: 0 48px 24px 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.8; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-contact { padding: clamp(28px, 5vw, 64px); border: 0; background: var(--secondary); }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-contact-actions { margin-top: 28px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-contact .commercial-contact-actions { margin-bottom: 28px; }
+.commercial-page:is([data-page="coaching"], [data-page="talleres"]) .button { white-space: normal; text-align: center; padding-block: 14px; }
+@media (max-width: 760px) {
+  .commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 40px 64px; }
+  .commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-sections > * { grid-column: 1 / -1; }
+  .commercial-page[data-page="coaching"] [data-section="5"] ul { grid-template-columns: minmax(0, 1fr); }
+  .commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-faq { padding: 16px 0; }
+  .commercial-page:is([data-page="coaching"], [data-page="talleres"]) .commercial-contact-actions { align-items: stretch; flex-direction: column; }
+}
+/* Workshop section indexes remain stable for saved editor content. */
+.commercial-page[data-page="talleres"] [data-section="1"] { grid-column: 1 / 8; padding: clamp(28px, 4vw, 52px); background: var(--background); border-top: 4px solid var(--gold); }
+.commercial-page[data-page="talleres"] [data-section="1"] ul { list-style: none; margin: 0; padding: 0; }
+.commercial-page[data-page="talleres"] [data-section="1"] li { font-size: clamp(18px, 1.6vw, 21px); }
+.commercial-page[data-page="talleres"] [data-section="1"] li + li { margin-top: 20px; }
+.commercial-page[data-page="talleres"] [data-section="4"] { grid-column: 8 / -1; padding: clamp(28px, 4vw, 52px); background: var(--secondary); }
+.commercial-page[data-page="talleres"] [data-section="4"] ul { list-style: none; margin: 24px 0 0; padding: 0; }
+.commercial-page[data-page="talleres"] [data-section="4"] li { padding-block: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.commercial-page[data-page="talleres"] [data-section="4"] li + li { margin-top: 0; }
+.commercial-page[data-page="talleres"] [data-section="3"] { padding: clamp(28px, 5vw, 64px); background: var(--navy); color: white; margin-block: 16px; }
+.commercial-page[data-page="talleres"] [data-section="3"] .commercial-section-description { margin-bottom: 36px; }
+.commercial-page[data-page="talleres"] [data-section="3"] ol { display: grid; gap: 0; margin: 0; padding: 0 0 0 32px; list-style: decimal-leading-zero; }
+.commercial-page[data-page="talleres"] [data-section="3"] li { max-width: none; padding: 24px 0 24px 16px; border-top: 1px solid color-mix(in srgb, white 22%, transparent); }
+.commercial-page[data-page="talleres"] [data-section="3"] li + li { margin-top: 0; }
+.commercial-page[data-page="talleres"] [data-section="3"] li::marker { color: var(--gold); font-weight: 700; font-size: 18px; }
+.commercial-page[data-page="talleres"] [data-section="0"] { padding-block: 32px; }
+.commercial-page[data-page="talleres"] [data-section="0"] ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.commercial-page[data-page="talleres"] [data-section="0"] li { margin: 0; padding: 20px 24px; background: var(--secondary); border-left: 3px solid var(--blue); line-height: 1.5; }
+.commercial-page[data-page="talleres"] [data-section="2"] { padding: clamp(28px, 4vw, 52px); background: var(--background); border-top: 2px solid var(--blue); }
+@media (max-width: 760px) {
+  .commercial-page[data-page="talleres"] .commercial-sections > * { grid-column: 1 / -1; }
+  .commercial-page[data-page="talleres"] [data-section="0"] ul { grid-template-columns: minmax(0, 1fr); }
+}
+.about-art { border-top: 1px solid var(--border); padding-top: 40px; }
+.about-art .button { margin-top: 24px; white-space: normal; text-align: center; }
 .commercial-contact { padding-top: 32px; border-top: 1px solid var(--border); }
 .commercial-contact > a { display: flex; width: fit-content; margin-top: 16px; }
 .commercial-other-services { margin-top: 32px; max-width: 760px; line-height: 1.7; }
@@ -225,6 +306,20 @@ h1 em, .display-title em, .image-story-copy em { font-family: Georgia, 'Times Ne
 .approach-grid article > span { font-size: 12px; color: var(--blue); font-weight: 800; }
 .approach-grid article h3 { margin: 40px 0 14px; font-size: clamp(22px, 2vw, 30px); }
 .approach-grid article p { max-width: 340px; line-height: 1.7; color: #56637a; }
+
+.how-to-start { background: var(--paper); }
+.how-to-start .display-title { margin: 0; }
+.how-to-start-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: decimal; padding: 0; margin: 56px 0 40px; }
+.how-to-start-steps > li { display: block; min-width: 0; border-top: 1px solid var(--navy); padding-top: 20px; overflow-wrap: anywhere; }
+.how-to-start-number { font-family: var(--font-inter), Arial, sans-serif; font-size: 14px; font-weight: 700; }
+.how-to-start-steps h3 { margin: 28px 0 14px; font-size: clamp(22px, 2vw, 30px); line-height: 1.3; }
+.how-to-start-steps p { margin: 0; font-family: var(--font-inter), Arial, sans-serif; line-height: 1.7; color: var(--muted-foreground); }
+.how-to-start .button { white-space: normal; text-align: center; }
+@media (max-width: 760px) {
+  .how-to-start-steps { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  .how-to-start-steps h3 { margin-top: 16px; }
+  .how-to-start .commercial-contact-actions { align-items: stretch; flex-direction: column; }
+}
 
 .trust { text-align: center; }
 .trust .display-title { margin-bottom: 48px; }

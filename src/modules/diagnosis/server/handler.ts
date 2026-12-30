@@ -18,11 +18,11 @@ const messages = {
   tooLarge: "La solicitud es demasiado grande.",
   malformed: "No pudimos leer la solicitud.",
   consent: "Necesitamos tu aceptación de la política de privacidad.",
-  invalid: "Revisá los datos del diagnóstico.",
+  invalid: "Revisa los datos de la reunión inicial.",
   conflict: "Ya existe una solicitud con este identificador. Recargá la página para empezar de nuevo.",
   rateLimited: "Recibimos muchas solicitudes seguidas. Intentá nuevamente en unos minutos.",
   storage: "No pudimos guardar tu solicitud. Intentá nuevamente en unos minutos.",
-  unavailable: "El diagnóstico inicial no está disponible en este momento. Escribinos por WhatsApp mientras tanto.",
+  unavailable: "El formulario de reunión inicial no está disponible en este momento. Escribinos por WhatsApp mientras tanto.",
 } as const;
 
 const requestIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

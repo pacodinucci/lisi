@@ -46,15 +46,27 @@ significa "sin responder".
 
 Reglas de validación (idénticas en navegador y servidor):
 
-- Obligatorios: `name`, `location`, `need`.
-- Al menos un canal de contacto: `email` o `whatsapp` (WhatsApp internacional
-  aceptado con `+`, espacios, puntos, guiones y paréntesis).
+- Obligatorios: `name`, `location`, `need` y `whatsapp`.
+- WhatsApp debe incluir `+` y código de país, con 6 a 15 dígitos en total y sin
+  cero inicial. Se aceptan espacios, puntos, guiones y paréntesis.
+- `email` es opcional; si se completa, debe ser válido. Las mismas reglas se
+  aplican a la consulta breve del asistente, que comparte el endpoint.
 - `organization`, `role`, `teamSize`, `challenge`, `expectedResult`, `referral`
   son opcionales (personas individuales).
 - `modality` puede quedar vacía; si se completa debe ser una de las opciones.
 - `need` debe ser una de las `needOptions`.
 - Todo valor respeta `maxLength`; los errores son mensajes estáticos (nunca se
   repite lo que escribió la persona).
+
+El formulario de `/reunion-inicial` usa shadcn, React Hook Form y Zod en una
+sola página: **Tus datos**, **Qué necesitas** y **Privacidad y envío**. WhatsApp
+se ingresa con selector de país/prefijo y número separado; **Otro país / prefijo**
+permite introducir otro código internacional. No se infiere el país a partir de
+la ubicación. La ayuda explica el formato argentino, sin 0 ni 15 y con 9 móvil.
+La validación comprueba formato, no la existencia de una cuenta de WhatsApp.
+Los errores aparecen junto a cada campo y el foco va al primer campo inválido.
+El esquema `diagnosisSchema` de Zod es compartido por navegador y servidor;
+`meetingFormSchema` adapta los controles separados al payload existente de 12 campos.
 
 `validateDiagnosis` normaliza espacios, pasa `email` a minúsculas, recorta
 `whatsapp` a dígitos con `+` inicial y canonicaliza las opciones de catálogo. La
@@ -104,6 +116,12 @@ Semántica del `requestId` (UUID v4 del visitante):
 El resumen de WhatsApp **no lo envía el backend**: es un link externo
 (`wa.me`) que el visitante abre después de ver el recibo. Nunca se afirma que
 WhatsApp se envió automáticamente.
+
+Después del recibo se muestra **¡Gracias! Recibimos tu solicitud de reunión inicial.**
+y **Coordinar por WhatsApp**, diferenciando consulta guardada, correo aceptado o
+pendiente y horario aún no reservado. La agenda y su proveedor quedan pendientes:
+este formulario no muestra calendario, no elige Google Calendar ni reserva turnos.
+No cambia el esquema SQL ni revalida consultas guardadas anteriormente.
 
 ## 3. Configuración (sólo servidor)
 
@@ -244,8 +262,10 @@ Reglas:
   uso en tests. Esto no prueba PostgreSQL real, entrega de correo ni navegador.
   La evidencia detallada está en odd/tasks/initial-diagnosis.md.
 - La política de retención de datos del diagnóstico sigue sin definirse.
-- La verificación en navegador/build continúa bloqueada por el problema de
-  seguridad de Next.js que el usuario difirió explícitamente.
+- El bloqueo de seguridad del build se resolvió posteriormente con la
+  actualización autorizada a Next.js 16.5.3; el build de producción pasó. También
+  se corrigió `cross-spawn` a 7.1.2. La auditoría conserva 12 avisos moderados, sin
+  avisos altos ni críticos. Esto no verifica PostgreSQL ni la entrega real de correo.
 
 ## 9. Verificación local usada en esta fase
 

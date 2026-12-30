@@ -5,10 +5,10 @@ for (const width of [1836, 390]) {
     await page.setViewportSize({ width, height: 950 });
     await page.goto('/');
     const hero = page.locator('#inicio.hero');
-    const diagnosis = hero.getByRole('link', { name: 'Solicitar diagnóstico inicial', exact: true });
+    const diagnosis = hero.getByRole('link', { name: 'Agendar reunión inicial sin costo', exact: true });
     const whatsapp = hero.getByRole('link', { name: 'Escribir por WhatsApp', exact: true });
     await expect(diagnosis).toBeVisible();
-    await expect(diagnosis).toHaveAttribute('href', '/diagnostico-inicial');
+    await expect(diagnosis).toHaveAttribute('href', '/reunion-inicial');
     await expect(whatsapp).toBeVisible();
     await expect(whatsapp).toHaveAttribute('href', /https:\/\/wa.me\/5491130745282\?text=/);
     await expect(whatsapp).toHaveAttribute('target', '_blank');

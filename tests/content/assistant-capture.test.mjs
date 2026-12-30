@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const id = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
-const input = { name: ' Ana Pérez ', organization: '', country: ' España ', need: 'Coaching individual', email: 'ANA@example.com', whatsapp: '' };
+const input = { name: ' Ana Pérez ', organization: '', country: ' España ', need: 'Coaching individual', email: 'ANA@example.com', whatsapp: '+34 612 345 678' };
 
-test('brief fields map country and canonical contacts into the existing 12-field diagnosis without changing validation', async () => {
+test('brief fields map country and canonical contacts into the shared 12-field meeting contract', async () => {
   const { prepareBriefDiagnosis, briefFields } = await import('../../src/modules/assistant/capture.ts');
   assert.deepEqual(briefFields.map(field => field.name), ['name','organization','country','need','email','whatsapp']);
   const prepared = prepareBriefDiagnosis(input);
@@ -18,6 +18,8 @@ test('brief fields map country and canonical contacts into the existing 12-field
   assert.equal(whatsappOnly.ok, true);
   assert.equal(whatsappOnly.data.whatsapp, '+34612345678');
   for (const changes of [{ name: '' }, { country: '' }, { need: 'Other' }, { email: '', whatsapp: '' }, { email: 'bad' }]) assert.equal(prepareBriefDiagnosis({ ...input, ...changes }).ok, false);
+  assert.equal(briefFields.find(field => field.name === 'whatsapp').required, true);
+  assert.equal(prepareBriefDiagnosis({ ...input, whatsapp: '' }).ok, false);
   const missingCountry = prepareBriefDiagnosis({ ...input, country: '' });
   assert.ok(missingCountry.errors.country);
   assert.equal(missingCountry.errors.location, undefined);

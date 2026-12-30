@@ -36,5 +36,5 @@ test('commercial pages render edited text while keeping their original structure
   assert.ok(html.includes('Edited coaching title'));
   assert.ok(html.includes('data-content-id="page.coaching.title"'));
   assert.ok(html.includes('<ol>'));
-  assert.ok(html.includes('/diagnostico-inicial'));
+  assert.ok(html.includes('/reunion-inicial'));
 });

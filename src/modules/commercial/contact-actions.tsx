@@ -11,7 +11,9 @@ const SHOW_GUIDED_ASSISTANT = false;
 export function ContactActions({ context = "inicio", bookingUrl = process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_BOOKING_URL }: ContactProps) {
   const booking = googleBookingHref(bookingUrl);
   return <div className="commercial-contact-actions">
-    <Link className="button booking-link" href="/diagnostico-inicial">Solicitar diagnóstico inicial</Link>
+    {context === "eventos"
+      ? <a className="button booking-link" href={whatsappHref("propuesta-evento")} target="_blank" rel="noopener noreferrer">Solicitar propuesta para mi evento</a>
+      : <Link className="button booking-link" href="/reunion-inicial">Agendar reunión inicial sin costo</Link>}
     <a className="button button-blue" href={whatsappHref(context)} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />Escribir por WhatsApp</a>
     {booking && <a className="button booking-link" href={booking} target="_blank" rel="noopener noreferrer"><CalendarDays size={18} aria-hidden="true" />Agendar reunión</a>}
   </div>;

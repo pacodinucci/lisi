@@ -7,6 +7,7 @@ type Context = { content: ContentDocument; editing: boolean; selectedId?: string
 const ContentContext = createContext<Context>({ content: defaultContent, editing: false });
 export function ContentProvider({children,...value}: Context & {children:ReactNode}) { return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>; }
 export const useContent = () => useContext(ContentContext).content;
+export const useContentEditing = () => useContext(ContentContext).editing;
 export function textCss(style?:TextStyle):CSSProperties {
  return style?{...style, display:style.textAlign?"block":undefined, fontSize:style.fontSize===undefined?undefined:`${style.fontSize}px`, letterSpacing:style.letterSpacing===undefined?undefined:`${style.letterSpacing}px`}:{};
 }

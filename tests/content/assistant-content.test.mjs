@@ -13,9 +13,14 @@ test('all 18 approved questions have unique ordered identifiers and prepared ans
   for (const item of assistantFaqs) {
     assert.ok(item.group && item.answer);
     assert.equal(getAssistantAnswer(item.id), item.answer);
-    assert.doesNotMatch(item.answer, /\[CONFIRMAR\]|a completar|lo completo en breve|sin costo|garantiz|\$|€|\d+\s*(sesiones|horas|meses|semanas)/i);
-    if (item.serviceHref) assert.match(item.serviceHref, /^\/(coaching|talleres|eventos|transicion-de-carrera|sobre-mi|contacto|diagnostico-inicial)$/);
+    assert.doesNotMatch(item.answer, /\[CONFIRMAR\]|a completar|lo completo en breve|garantiz|\$|€|\d+\s*(sesiones|horas|meses|semanas)/i);
+    if (item.serviceHref) assert.match(item.serviceHref, /^\/(coaching|talleres|eventos|transicion-de-carrera|sobre-mi|contacto|reunion-inicial)$/);
   }
+});
+
+test('coaching process answer remains available independently of public section headings', async () => {
+  const { getAssistantAnswer } = await import('../../src/modules/assistant/content.ts');
+  assert.equal(getAssistantAnswer('faq-7'), 'Reunión inicial sin costo. Diagnóstico y definición de objetivos y metas. Sesiones de trabajo. Seguimiento y resultados.');
 });
 
 test('pending durations, participant capacity and art questions hand off without inventing availability', async () => {
@@ -26,7 +31,7 @@ test('pending durations, participant capacity and art questions hand off without
     assert.match(item.answer, /WhatsApp/);
   }
   assert.doesNotMatch(assistantFaqs[17].answer, /próximamente|compra|disponible/i);
-  assert.match(assistantFaqs[16].answer, /valor se define después del diagnóstico inicial/);
+  assert.match(assistantFaqs[16].answer, /El diagnóstico tiene costo/);
   assert.doesNotMatch(assistantFaqs[15].answer, /reserva|agenda disponible|agendando una reunión/i);
 });
 

@@ -144,7 +144,7 @@ export function BriefDiagnosisForm({ context = "inicio", onBack }: BriefDiagnosi
               </NativeSelect>
               : <Input id={id} name={field.name} type={inputType(field.type)} required={field.required} maxLength={field.maxLength} autoComplete={autoCompleteByField[field.name]} defaultValue={preparedValue(prepared, field.name)} aria-invalid={!!error} aria-describedby={describedBy} />}
             {error && <FieldDescription id={`${id}-error`}>{error}</FieldDescription>}
-            {field.name === "whatsapp" && <FieldDescription id="brief-contact-help">Completa un mail o un WhatsApp con código de país. Con uno de los dos alcanza.</FieldDescription>}
+            {field.name === "whatsapp" && <FieldDescription id="brief-contact-help">WhatsApp es obligatorio: incluye + y el código de país, por ejemplo +34 612 345 678. El mail es opcional.</FieldDescription>}
           </Field>;
         })}
         <FieldDescription>{privacyNotice}</FieldDescription>

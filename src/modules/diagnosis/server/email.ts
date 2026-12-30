@@ -25,10 +25,10 @@ export function buildDiagnosisEmail(input: {
   to?: string;
 }): DiagnosisEmail {
   const { fields, requestId, receivedAt, fromEmail } = input;
-  const subject = fields.need ? `Diagnóstico inicial — ${fields.need}` : "Diagnóstico inicial";
+  const subject = fields.need ? `Solicitud de reunión inicial — ${fields.need}` : "Solicitud de reunión inicial";
   const answers = diagnosisFields.map(field => `${field.label}: ${fields[field.name] || emptyValue}`);
   const text = [
-    "Nuevo diagnóstico inicial desde el sitio.",
+    "Nueva solicitud de reunión inicial desde el sitio.",
     "",
     ...answers,
     "",

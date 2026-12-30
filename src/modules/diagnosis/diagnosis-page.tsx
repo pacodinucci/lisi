@@ -18,7 +18,7 @@ export function DiagnosisPage({ preview = false }: { preview?: boolean }) {
         <p className="commercial-positioning"><ContentText id="page.diagnostico-inicial.positioning" /></p>
         <p className="section-lede"><ContentText id="page.diagnostico-inicial.description" /></p>
       </div></section>
-      <section className="section-shell diagnosis-shell" aria-label="Formulario de diagnóstico inicial"><fieldset disabled={preview} className="admin-control-fieldset"><DiagnosisForm /></fieldset></section>
+      <section className="section-shell diagnosis-shell" aria-label="Formulario de reunión inicial"><fieldset disabled={preview} className="admin-control-fieldset"><DiagnosisForm /></fieldset></section>
     </main>
     <FloatingWhatsApp />
     <CommercialFooter />

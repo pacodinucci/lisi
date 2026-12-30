@@ -34,16 +34,16 @@ test('server-rendered form has 12 fields, POST-only action and disabled pre-hydr
   assert.match(html, /method="post"/);
   assert.match(html, /<fieldset disabled=""/);
   assert.equal(diagnosisFields.length, 12);
-  let previous = -1;
-  for (const field of diagnosisFields) {
-    const position = html.indexOf(`name="${field.name}"`);
-    assert.ok(position > previous, field.name);
-    previous = position;
+  for (const field of diagnosisFields.filter(field => field.name !== 'whatsapp')) {
+    assert.ok(html.includes(`name="${field.name}"`), field.name);
   }
+  assert.match(html, /name="whatsappNumber"/);
+  assert.match(html, /name="callingCountry"/);
   assert.match(html, /name="consent"/);
   assert.match(html, /Resend/);
-  assert.match(html, /Solicitar diagnóstico inicial/);
-  assert.doesNotMatch(html, /Compartir diagnóstico por WhatsApp/);
+  assert.match(html, /Solicitar reunión inicial/);
+  assert.match(html, /<p>Activa JavaScript para enviar el formulario de forma segura, o escribe a Lisi por WhatsApp\.<\/p>/);
+  assert.doesNotMatch(html, /Compartir solicitud por WhatsApp/);
 });
 
 test('WhatsApp summary includes every question and value without automatically sending', async () => {
@@ -52,7 +52,7 @@ test('WhatsApp summary includes every question and value without automatically s
   assert.equal(url.origin, 'https://wa.me');
   assert.equal(url.pathname, '/5491130745282');
   const text = url.searchParams.get('text');
-  assert.match(text, /Diagnóstico inicial/);
+  assert.match(text, /solicitud de reunión inicial sin costo/);
   for (const value of Object.values(fields).filter(Boolean)) assert.ok(text.includes(value), value);
   assert.match(text, /Empresa u organización: No indicado/);
   assert.match(text, /¿Cómo conociste a Lisi & Co\?: Recomendación/);

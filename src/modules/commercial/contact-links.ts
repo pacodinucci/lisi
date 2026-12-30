@@ -1,8 +1,9 @@
 const generalMessage = "Hola Lisi, quisiera conocer más sobre tus servicios.";
 const messages: Record<string, string> = {
-  coaching: "Hola Lisi, me interesa el coaching. Quisiera conversar sobre un diagnóstico inicial.",
+  coaching: "Hola Lisi, me interesa el coaching. Quisiera agendar una reunión inicial sin costo.",
   talleres: "Hola Lisi, me interesa un taller para mi equipo.",
   eventos: "Hola Lisi, me interesa una jornada de integración para mi equipo.",
+  "propuesta-evento": "Hola Lisi, quisiera solicitar una propuesta para mi evento.",
   "transicion-de-carrera": "Hola Lisi, me interesa el proceso de transición de carrera.",
 };
 

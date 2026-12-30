@@ -78,7 +78,7 @@ test('every panel state keeps WhatsApp, the diagnosis link and an honest booking
   const withoutBooking = render(createElement(GuidedAssistantPanel, { context: 'eventos', faqId: 'faq-1', onFaqChange: noop, bookingUrl: 'https://example.com/booking' }));
   assert.ok(withoutBooking.includes(whatsappHref('eventos')));
   assert.match(withoutBooking, /La agenda de reuniones todavía no está disponible en el sitio\./);
-  assert.ok(withoutBooking.includes('href="/diagnostico-inicial"'));
+  assert.ok(withoutBooking.includes('href="/reunion-inicial"'));
   assert.match(withoutBooking, /guided-assistant-footer/);
   assert.doesNotMatch(withoutBooking, /Reservar|reserva confirmada/i);
 

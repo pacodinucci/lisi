@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 /**
  * Shared initial-diagnosis contract (S1, S3).
  *
@@ -65,7 +67,7 @@ export const diagnosisFields: readonly DiagnosisField[] = [
   { name: "role", label: "Cargo", type: "text", required: false, maxLength: 120 },
   { name: "location", label: "País y ciudad", type: "text", required: true, maxLength: 120 },
   { name: "email", label: "Mail", type: "email", required: false, maxLength: 254 },
-  { name: "whatsapp", label: "WhatsApp", type: "tel", required: false, maxLength: 32 },
+  { name: "whatsapp", label: "WhatsApp", type: "tel", required: true, maxLength: 32 },
   { name: "need", label: "¿Qué necesitas?", type: "select", options: needOptions, required: true, maxLength: 60 },
   { name: "teamSize", label: "Tamaño del equipo (si aplica)", type: "text", required: false, maxLength: 60 },
   { name: "challenge", label: "¿Cuál es el desafío a abordar?", type: "textarea", required: false, maxLength: 2000 },
@@ -76,9 +78,8 @@ export const diagnosisFields: readonly DiagnosisField[] = [
 
 const requiredMessage = "Este campo es obligatorio.";
 const invalidMessage = "Este campo no es válido.";
-const contactMessage = "Ingresá un mail o un WhatsApp para que Lisi pueda responderte.";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const whatsappPattern = /^\+?\d+$/;
+const whatsappPattern = /^\+[1-9]\d+$/;
 const maxEmailLength = 254;
 const minWhatsappDigits = 6;
 const maxWhatsappDigits = 15;
@@ -126,8 +127,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  * input object is never mutated. Errors are static messages: visitor values are
  * never echoed back (S3: no PII in responses or logs).
  */
-export function validateDiagnosis(input: unknown): DiagnosisValidation {
-  if (!isRecord(input)) return { ok: false, errors: { form: "No pudimos leer las respuestas del diagnóstico." } };
+function validateFields(input: unknown): DiagnosisValidation {
+  if (!isRecord(input)) return { ok: false, errors: { form: "No pudimos leer las respuestas de la reunión inicial." } };
   const errors: Record<string, string> = {};
   const data = emptyDiagnosisData();
 
@@ -140,34 +141,34 @@ export function validateDiagnosis(input: unknown): DiagnosisValidation {
     const multiline = multilineFields.has(field.name);
     let value = typeof raw === "string" ? normalizeText(raw, multiline) : "";
     if (value.length > field.maxLength) {
-      errors[field.name] = `Usá como máximo ${field.maxLength} caracteres.`;
+      errors[field.name] = `Usa como máximo ${field.maxLength} caracteres.`;
       continue;
     }
     if (field.name === "email" && value) {
       if (!isValidEmail(value)) {
-        errors.email = "Ingresá un mail válido.";
+        errors.email = "Ingresa un mail válido.";
         continue;
       }
       value = value.toLowerCase();
     }
     if (field.name === "whatsapp" && value) {
       if (!isValidWhatsapp(value)) {
-        errors.whatsapp = "Ingresá un WhatsApp válido, con código de país.";
+        errors.whatsapp = "Ingresa un WhatsApp válido, con código de país.";
         continue;
       }
       value = normalizeWhatsapp(value);
     }
     if (field.name === "need" || field.name === "modality") {
       if (!value) {
-        if (field.required) errors.need = "Elegí una opción.";
+        if (field.required) errors.need = "Elige una opción.";
         data[field.name] = "";
         continue;
       }
       const matched = matchOption(value, field.options ?? []);
       if (!matched) {
         errors[field.name] = field.name === "modality"
-          ? "Elegí presencial, online o indistinto."
-          : "Elegí una de las opciones disponibles.";
+          ? "Elige presencial, online o indistinto."
+          : "Elige una de las opciones disponibles.";
         continue;
       }
       value = matched;
@@ -178,10 +179,21 @@ export function validateDiagnosis(input: unknown): DiagnosisValidation {
     data[field.name] = value;
   }
 
-  if (!errors.email && !errors.whatsapp && !data.email && !data.whatsapp) {
-    errors.email = contactMessage;
-    errors.whatsapp = contactMessage;
-  }
-
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, data };
+}
+
+/** Shared Zod boundary: preserves normalization and static, field-scoped errors. */
+export const diagnosisSchema = z.unknown().transform((input, context): DiagnosisData => {
+  const result = validateFields(input);
+  if (result.ok) return result.data;
+  for (const [name, message] of Object.entries(result.errors)) {
+    context.addIssue({ code: "custom", path: [name], message });
+  }
+  return z.NEVER;
+});
+
+export function validateDiagnosis(input: unknown): DiagnosisValidation {
+  const result = diagnosisSchema.safeParse(input);
+  if (result.success) return { ok: true, data: result.data };
+  return { ok: false, errors: Object.fromEntries(result.error.issues.map(issue => [String(issue.path[0] ?? "form"), issue.message])) };
 }

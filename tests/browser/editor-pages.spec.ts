@@ -17,7 +17,7 @@ test('all public pages can be previewed, edited, saved and applied locally', asy
   const pages = [
     ['Coaching', 'coaching'], ['Talleres', 'talleres'], ['Eventos', 'eventos'],
     ['Transición de carrera', 'transicion-de-carrera'], ['Sobre mí', 'sobre-mi'],
-    ['Contacto', 'contacto'], ['Diagnóstico inicial', 'diagnostico-inicial'],
+    ['Contacto', 'contacto'], ['Reunión inicial', 'diagnostico-inicial'],
   ];
   for (const [label, slug] of pages) {
     await page.getByRole('button', { name: label, exact: true }).click();

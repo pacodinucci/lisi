@@ -69,7 +69,7 @@ test('diagnosis model exposes the twelve ordered S1 descriptors', () => {
     assert.ok(Number.isInteger(field.maxLength) && field.maxLength > 0, field.name);
     assert.equal(typeof field.label, 'string');
   }
-  assert.deepEqual(diagnosisFields.filter(field => field.required).map(field => field.name), ['name', 'location', 'need']);
+  assert.deepEqual(diagnosisFields.filter(field => field.required).map(field => field.name), ['name', 'location', 'whatsapp', 'need']);
   assert.equal(diagnosisFields.find(field => field.name === 'email').type, 'email');
   assert.equal(diagnosisFields.find(field => field.name === 'whatsapp').type, 'tel');
   assert.equal(diagnosisFields.find(field => field.name === 'challenge').type, 'textarea');
@@ -110,7 +110,7 @@ test('individuals may omit organization, role, team size and open answers', () =
   const data = expectValid({
     name: 'Ana Pérez',
     location: 'Ciudad de México',
-    whatsapp: '5215512345678',
+    whatsapp: '+5215512345678',
     need: 'Todavía no lo sé',
     modality: '',
   });
@@ -119,19 +119,19 @@ test('individuals may omit organization, role, team size and open answers', () =
   assert.equal(data.modality, '');
 });
 
-test('name, location and need are required and no other field is required', () => {
-  assert.deepEqual(Object.keys(expectInvalid({})).sort(), ['email', 'location', 'name', 'need', 'whatsapp']);
+test('name, location, WhatsApp and need are required; email is optional', () => {
+  assert.deepEqual(Object.keys(expectInvalid({})).sort(), ['location', 'name', 'need', 'whatsapp']);
   const errors = expectInvalid({ ...completeFields(), name: '   ', location: '', need: '' });
   assert.equal(errors.name, 'Este campo es obligatorio.');
   assert.equal(errors.location, 'Este campo es obligatorio.');
-  assert.equal(errors.need, 'Elegí una opción.');
+  assert.equal(errors.need, 'Elige una opción.');
   assert.equal(errors.email, undefined);
 });
 
-test('at least one contact channel is required and malformed channels are rejected', () => {
+test('WhatsApp is required, email is optional and malformed contacts are rejected', () => {
   const noChannel = expectInvalid(completeFields({ email: '', whatsapp: '' }));
-  assert.equal(noChannel.email, 'Ingresá un mail o un WhatsApp para que Lisi pueda responderte.');
-  assert.equal(noChannel.whatsapp, 'Ingresá un mail o un WhatsApp para que Lisi pueda responderte.');
+  assert.equal(noChannel.email, undefined);
+  assert.equal(noChannel.whatsapp, 'Este campo es obligatorio.');
 
   const badEmail = expectInvalid(completeFields({ email: 'visitor@' }));
   assert.ok(badEmail.email);
@@ -141,14 +141,14 @@ test('at least one contact channel is required and malformed channels are reject
   assert.ok(badWhatsapp.whatsapp);
 
   assert.equal(expectValid(completeFields({ email: '', whatsapp: '+34 600 123 456' })).email, '');
-  assert.equal(expectValid(completeFields({ email: 'visitor@example.com', whatsapp: '' })).whatsapp, '');
+  assert.ok(expectInvalid(completeFields({ email: 'visitor@example.com', whatsapp: '' })).whatsapp);
 });
 
 test('international WhatsApp numbers are accepted and short or empty ones are not', () => {
   for (const [input, expected] of [
     ['+54 9 11 3074-5282', '+5491130745282'],
     ['+1 (415) 555-2671', '+14155552671'],
-    ['5215512345678', '5215512345678'],
+    ['+5215512345678', '+5215512345678'],
     ['+34.600.123.456', '+34600123456'],
   ]) {
     assert.equal(expectValid(completeFields({ whatsapp: input })).whatsapp, expected);

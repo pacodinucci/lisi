@@ -18,6 +18,7 @@ async function fillBrief(page: Page) {
   await page.locator('#brief-country').fill('Madrid, España');
   await page.locator('#brief-need').selectOption('Coaching individual');
   await page.locator('#brief-email').fill('ana@example.com');
+  await page.locator('#brief-whatsapp').fill('+34 612 345 678');
 }
 
 test('opens as a Spanish guided panel and returns focus on Escape', async ({ page }) => {
@@ -44,7 +45,7 @@ test('every prepared question is navigable and pending answers stay honest', asy
     }
   }
   await expect(panel.getByRole('link', { name: 'Escribir por WhatsApp' })).toHaveCount(1);
-  await expect(panel.getByRole('link', { name: /Agendar reunión|diagnóstico inicial completo/ }).first()).toBeVisible();
+  await expect(panel.getByRole('link', { name: /Agendar reunión|reunión inicial sin costo/ }).first()).toBeVisible();
 });
 
 test('opening, selecting, reviewing and closing never post personal data', async ({ page }) => {
